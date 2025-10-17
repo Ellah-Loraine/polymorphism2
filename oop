@@ -1,0 +1,83 @@
+POLYMORPHISM 2
+
+
+
+package Polymorphism1;
+
+import javax.swing.JOptionPane;
+
+public class Main {
+    public static void main(String[] args) {
+        MathOp math = new MathOp();
+
+        int intA = Integer.parseInt(JOptionPane.showInputDialog("Enter first integer:"));
+        int intB = Integer.parseInt(JOptionPane.showInputDialog("Enter second integer:"));
+
+        double doubleA = Double.parseDouble(JOptionPane.showInputDialog("Enter first double:"));
+        double doubleB = Double.parseDouble(JOptionPane.showInputDialog("Enter second double:"));
+
+        int resultInt = math.multiply(intA, intB);
+        double resultDouble = math.multiply(doubleA, doubleB);
+
+        JOptionPane.showMessageDialog(null, "Multiply integers: " + resultInt + "\nMultiply doubles: " + resultDouble);
+
+        Vehicle v1 = new Car();
+        Vehicle v2 = new Bicycle();
+
+        v1.move(); 
+        v2.move(); 
+
+    }
+}
+
+
+package Polymorphism1;
+
+
+class MathOp {
+    int multiply(int a, int b) {
+        return a * b;
+    }
+
+    double multiply(double a, double b) {
+        return a * b;
+    }
+}
+
+
+
+package Polymorphism1;
+
+import javax.swing.JOptionPane;
+
+class Vehicle {
+    void move() {
+        JOptionPane.showMessageDialog(null, "Vehicle is moving");
+    }
+}
+
+
+
+package Polymorphism1;
+
+import javax.swing.JOptionPane;
+
+class Car extends Vehicle {
+    @Override
+    void move() {
+        JOptionPane.showMessageDialog(null, "Car is driving on the road");
+    }
+}
+
+
+
+package Polymorphism1;
+
+import javax.swing.JOptionPane;
+
+class Bicycle extends Vehicle {
+    @Override
+    void move() {
+        JOptionPane.showMessageDialog(null, "Bicycle is pedaling on the street");
+    }
+}
